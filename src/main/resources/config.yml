@@ -1,0 +1,69 @@
+# ==========================================================
+# AriaWhitelist Configuration
+# Author: SparkyNox
+# Compatible with Paper 1.21 - 1.21.11+
+# ==========================================================
+
+discord:
+  # Paste your Discord bot token from the Discord Developer Portal.
+  # IMPORTANT: Enable "MESSAGE CONTENT INTENT" under the Bot tab!
+  bot-token: "PUT_YOUR_BOT_TOKEN_HERE"
+
+  # Optional: Set your Discord server (guild) ID so slash commands
+  # like /setchannel register instantaneously. Leave empty for global registration.
+  guild-id: ""
+
+  # Bot status text displayed in Discord ("Watching ...").
+  activity: "AriaWhitelist SMP"
+
+  # Extra Discord role IDs that receive unlimited whitelist slots
+  # (in addition to members with Administrator or Manage Server permissions).
+  admin-role-ids: []
+
+  # If true, always uses the member's raw Discord @username handle in chat.
+  # If false, uses their display name converted to normal plain font
+  # (falling back to their @username if the display name contains only symbols).
+  use-username-only: false
+
+  # If true, the bot replies with a short English confirmation or error message
+  # in addition to adding ✅ or ❌ reactions.
+  reply-enabled: true
+
+whitelist:
+  # Maximum number of players a normal Discord member can whitelist.
+  max-per-user: 1
+
+  # If true, Discord admins (Administrator / Manage Server / admin-role-ids)
+  # can whitelist an unlimited number of players.
+  admin-unlimited: true
+
+  # Mojang UUID lookup mode:
+  #   auto  - Uses Mojang profile lookup when the server is in online-mode.
+  #   true  - Always verify usernames against Mojang (premium Java accounts).
+  #   false - Allow offline/cracked usernames without Mojang verification.
+  online-mode-check: "auto"
+
+  # Optional Geyser/Floodgate Bedrock prefix support (e.g., ".PlayerName").
+  allow-bedrock-prefix: false
+  bedrock-prefix: "."
+
+  # Automatically turn on the server whitelist if it is currently disabled
+  # when AriaWhitelist adds a player.
+  auto-enable-server-whitelist: false
+
+messages:
+  # Broadcast sent to every player in server chat when someone is whitelisted.
+  # Supports MiniMessage formatting.
+  # Placeholders: {player}, {discord_name}, {discord_id}
+  broadcast: "<dark_gray>[<aqua>AriaWL<dark_gray>] <green>Added Whitelist <white>{player} <green>by <aqua>{discord_name}"
+
+  # Discord replies (all in English).
+  # Placeholders: {player}, {discord_name}, {existing}, {limit}, {used}, {reason}
+  discord-success: "**{player}** has been added to the server whitelist by **{discord_name}**."
+  discord-invalid-username: "Invalid Minecraft username. Please send only a valid username (3-16 characters: letters, numbers, or underscores)."
+  discord-already-whitelisted: "**{player}** is already whitelisted on the server."
+  discord-limit-reached: "You have already reached your whitelist limit ({used}/{limit}). Your whitelisted account: **{existing}**."
+  discord-player-not-found: "Could not find a valid Minecraft Java account named **{player}**."
+  discord-error: "Failed to whitelist **{player}** due to a server error. Please try again later or contact an admin."
+  discord-channel-set: "Whitelist channel has been set to {channel}. Members can now send their Minecraft username in that channel to get whitelisted."
+  discord-no-permission: "You do not have permission to use this command."

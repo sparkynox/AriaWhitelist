@@ -1,0 +1,20 @@
+name: AriaWhitelist
+version: ${project.version}
+main: com.sparkynox.ariawhitelist.AriaWhitelistPlugin
+api-version: '1.21'
+author: SparkyNox
+description: Connects a Discord bot to whitelist players directly from a selected channel.
+website: https://github.com/sparkynox/AriaWhitelist
+
+commands:
+  ariawl:
+    description: Manage AriaWhitelist plugin settings and whitelisted entries.
+    usage: /ariawl <status|reload|list|info|remove|setchannel>
+    aliases: [ariawhitelist, awl]
+    permission: ariawhitelist.admin
+    permission-message: "You do not have permission to use this command."
+
+permissions:
+  ariawhitelist.admin:
+    description: Allows managing AriaWhitelist commands and settings.
+    default: op
